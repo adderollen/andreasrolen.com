@@ -1,8 +1,9 @@
 RewriteEngine On
 
-RewriteCond %{HTTP_HOST} ^(www\.)?andreasrolen\.com$ [NC]
+RewriteCond %{HTTP_HOST} !^www\.andreasrolen\.com$ [NC,OR]
 RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,NE,R=301]
+RewriteCond %{HTTP_HOST} ^(www\.)?andreasrolen\.com$ [NC]
+RewriteRule ^ https://www.andreasrolen.com%{REQUEST_URI} [L,NE,R=301]
 
 # One year for image files
 <filesMatch ".(jpg|jpeg|png|gif|ico)$">
